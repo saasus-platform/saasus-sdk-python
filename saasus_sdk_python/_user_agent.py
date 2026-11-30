@@ -1,7 +1,8 @@
 from ._version import VERSION
 
 
-SDK_USER_AGENT = "SaaSus-SDK-python/" + VERSION
+_SDK_PREFIX = "SaaSus-SDK-python/"
+SDK_USER_AGENT = _SDK_PREFIX + VERSION
 
 
 class UserAgentMixin:
@@ -47,8 +48,11 @@ def merge_headers(default_headers, request_headers):
             if name.lower() == "user-agent":
                 headers.pop(name, None)
                 user_agent = value
-    user_agent = user_agent or ""
-    if SDK_USER_AGENT not in user_agent.split():
-        user_agent = f"{user_agent} {SDK_USER_AGENT}".strip()
-    headers["User-Agent"] = user_agent
+    # The generated client embeds the version from the last regeneration.
+    # Drop identifiers for other versions so only the current one is sent.
+    products = [
+        product for product in (user_agent or "").split()
+        if not product.startswith(_SDK_PREFIX)
+    ]
+    headers["User-Agent"] = " ".join(products + [SDK_USER_AGENT])
     return headers

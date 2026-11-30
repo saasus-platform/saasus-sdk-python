@@ -27,8 +27,26 @@ class UserAgentTest(TestCase):
         headers = {"User-Agent": f"Example/1.0 {SDK_USER_AGENT}"}
         self.assertEqual(merge_headers(headers, None), headers)
 
-    def test_generated_client_has_sdk_default(self):
-        self.assertEqual(ApiClient().user_agent, SDK_USER_AGENT)
+    def test_stale_sdk_identifiers_are_replaced(self):
+        # The generated client embeds the version from the last regeneration.
+        defaults = {"User-Agent": "SaaSus-SDK-python/0.0.1"}
+        self.assertEqual(merge_headers(defaults, None), {"User-Agent": SDK_USER_AGENT})
+        request = {"User-Agent": "SaaSus-SDK-python/0.0.1 Example/1.0 SaaSus-SDK-python/0.0.2"}
+        self.assertEqual(
+            merge_headers(defaults, request), {"User-Agent": f"Example/1.0 {SDK_USER_AGENT}"}
+        )
+
+    def test_signed_client_sends_sdk_default(self):
+        class StopRequest(Exception):
+            pass
+
+        client = SignedAuthApiClient()
+        with patch.object(client.client, "generate_signature", return_value={}):
+            with patch.object(ApiClient, "request", side_effect=StopRequest) as request:
+                with self.assertRaises(StopRequest):
+                    client.call_api("/auth-info", "GET")
+
+        self.assertEqual(request.call_args.args[3]["User-Agent"], SDK_USER_AGENT)
 
     def test_signed_client_preserves_request_override(self):
         class StopRequest(Exception):
