@@ -48,11 +48,44 @@ def merge_headers(default_headers, request_headers):
             if name.lower() == "user-agent":
                 headers.pop(name, None)
                 user_agent = value
-    # The generated client embeds the version from the last regeneration.
-    # Drop identifiers for other versions so only the current one is sent.
-    products = [
-        product for product in (user_agent or "").split()
-        if not product.startswith(_SDK_PREFIX)
-    ]
-    headers["User-Agent"] = " ".join(products + [SDK_USER_AGENT])
+    headers["User-Agent"] = _append_sdk_identifier(user_agent or "")
     return headers
+
+
+def _append_sdk_identifier(user_agent):
+    parts = []
+    offset = 0
+    while offset < len(user_agent):
+        first = user_agent[offset]
+        if first.isspace():
+            offset += 1
+            continue
+
+        start = offset
+        if first == "(":
+            offset = _end_of_comment(user_agent, start)
+        else:
+            offset += 1
+            while offset < len(user_agent) and not user_agent[offset].isspace() and user_agent[offset] != "(":
+                offset += 1
+            if user_agent.startswith(_SDK_PREFIX, start):
+                continue
+        parts.append(user_agent[start:offset])
+
+    parts.append(SDK_USER_AGENT)
+    return " ".join(parts)
+
+
+def _end_of_comment(user_agent, start):
+    depth = 1
+    offset = start + 1
+    while offset < len(user_agent) and depth > 0:
+        current = user_agent[offset]
+        offset += 1
+        if current == "\\" and offset < len(user_agent):
+            offset += 1
+        elif current == "(":
+            depth += 1
+        elif current == ")":
+            depth -= 1
+    return offset

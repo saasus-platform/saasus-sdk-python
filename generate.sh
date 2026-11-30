@@ -3,7 +3,6 @@
 if [ "$#" -ge 1 ]; then
   sh ./update-version.sh "$1" || exit 1
 fi
-sdk_version=$(cat VERSION) || exit 1
 
 # 生成するモジュール名の配列
 MODULES="auth pricing billing awsmarketplace integration apilog communication"
@@ -53,7 +52,7 @@ do
     -i ${target} \
     -g python \
     -o /local/saasus_sdk_python/generated/ \
-    --additional-properties "useOneOfDiscriminatorLookup=true,httpUserAgent=SaaSus-SDK-python/${sdk_version}" \
+    --additional-properties "useOneOfDiscriminatorLookup=true" \
     --template-dir /local/templates/openapi-generator/python-v7-0-0/ \
     --package-name saasus_sdk_python.src.${module}
 done
