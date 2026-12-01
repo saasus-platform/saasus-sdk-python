@@ -2,6 +2,7 @@ import json
 import os
 from typing import Union
 
+from saasus_sdk_python._user_agent import SDK_USER_AGENT
 from saasus_sdk_python.client.client import Client
 from saasus_sdk_python.middleware.middleware import ErrorResponse
 from saasus_sdk_python.src.auth import CredentialApi, Credentials, ApiClient
@@ -15,6 +16,7 @@ class Callback:
 
     def get_auth_credentials(self, code: str, auth_type: str = "tempCodeAuth") -> Credentials:
         api_client = ApiClient()
+        api_client.user_agent = SDK_USER_AGENT
         endpoint = f"/auth/credentials?code={code}&auth-flow={auth_type}"
         headers = self.client.generate_signature(method="GET", url=f"{self.client.base_url}{endpoint}", body=None,
                                                  headers={})
@@ -28,6 +30,7 @@ class Callback:
     # refresh_tokenを使って認証するメソッド
     def get_refresh_token_auth_credentials(self, refresh_token: str, auth_type: str = "refreshTokenAuth") -> Credentials:
         api_client = ApiClient()
+        api_client.user_agent = SDK_USER_AGENT
         # クエリパラメータの順番を入れ替えると署名生成でエラーになるので注意
         endpoint = f"/auth/credentials?auth-flow={auth_type}&refresh-token={refresh_token}"
         headers = self.client.generate_signature(method="GET", url=f"{self.client.base_url}{endpoint}", body=None,

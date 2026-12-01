@@ -3,6 +3,7 @@ from unittest.mock import patch
 
 from saasus_sdk_python._user_agent import SDK_USER_AGENT, merge_headers
 from saasus_sdk_python.client.auth_client import SignedAuthApiClient
+from saasus_sdk_python.callback.callback import Callback
 from saasus_sdk_python.middleware.middleware import Authenticate
 from saasus_sdk_python.src.auth.api_client import ApiClient
 
@@ -78,3 +79,16 @@ class UserAgentTest(TestCase):
                     client.user_info("test-token")
 
         self.assertEqual(request.call_args.kwargs["headers"]["User-Agent"], SDK_USER_AGENT)
+
+    def test_callback_adds_sdk_identifier(self):
+        callback = Callback()
+        for call in (
+            lambda: callback.get_auth_credentials("test-code"),
+            lambda: callback.get_refresh_token_auth_credentials("test-refresh-token"),
+        ):
+            with patch.object(callback.client, "generate_signature", return_value={}):
+                with patch.object(ApiClient, "request", side_effect=StopRequest) as request:
+                    with self.assertRaises(StopRequest):
+                        call()
+
+            self.assertEqual(request.call_args.kwargs["headers"]["User-Agent"], SDK_USER_AGENT)
