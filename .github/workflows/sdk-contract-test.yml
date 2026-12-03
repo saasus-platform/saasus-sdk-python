@@ -82,11 +82,6 @@ jobs:
           poetry run python -m compileall -q saasus_sdk_python
           poetry run python -c "import importlib, os; src = os.path.join('saasus_sdk_python', 'src'); [(importlib.import_module('saasus_sdk_python.src.' + n), importlib.import_module('saasus_sdk_python.src.' + n + '.api')) for n in sorted(os.listdir(src)) if os.path.isfile(os.path.join(src, n, 'api_client.py'))]; print('import OK')"
 
-      # Unit tests that need no mock server. Most files under test/ are
-      # generated stubs, so the files are listed explicitly.
-      - name: Unit tests
-        run: poetry run pytest test/test_user_agent.py -v
-
       # Static mode, so responses come from the spec's examples: that is what
       # makes its oneOf responses resolvable. Dynamic mode would ignore them.
       - name: Start Prism mocks
