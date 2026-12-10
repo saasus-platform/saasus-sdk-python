@@ -175,6 +175,7 @@ class PricingPlansApi(object):
 
         _response_types_map = {
             '201': "PricingPlan",
+            '400': "Error",
             '500': "Error",
         }
 

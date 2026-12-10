@@ -18,8 +18,9 @@ import re  # noqa: F401
 import json
 
 
-from typing import List
+from typing import List, Optional
 from pydantic import ConfigDict, BaseModel, Field, StrictStr
+from saasus_sdk_python.src.pricing.models.metering_unit_limit import MeteringUnitLimit
 from typing_extensions import Annotated
 
 class SavePricingPlanParam(BaseModel):
@@ -30,7 +31,8 @@ class SavePricingPlanParam(BaseModel):
     display_name: StrictStr = Field(..., description="Pricing plan display name")
     description: StrictStr = Field(..., description="Pricing plan description")
     menu_ids: Annotated[List[StrictStr], Field()] = Field(..., description="Menu ID to be added to the pricing plan")
-    __properties = ["name", "display_name", "description", "menu_ids"]
+    metering_unit_limits: Optional[Annotated[List[MeteringUnitLimit], Field(max_length=99)]] = Field(None, description="Usage limits independent of billing. On update, omit to preserve, send an empty array to clear, or provide the complete replacement list.")
+    __properties = ["name", "display_name", "description", "menu_ids", "metering_unit_limits"]
     model_config = ConfigDict(populate_by_name=True, validate_assignment=True)
 
     def to_str(self) -> str:
@@ -52,6 +54,13 @@ class SavePricingPlanParam(BaseModel):
                           exclude={
                           },
                           exclude_none=True)
+        # override the default output from pydantic by calling `to_dict()` of each item in metering_unit_limits (list)
+        _items = []
+        if self.metering_unit_limits:
+            for _item in self.metering_unit_limits:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['metering_unit_limits'] = _items
         return _dict
 
     @classmethod
@@ -67,7 +76,8 @@ class SavePricingPlanParam(BaseModel):
             "name": obj.get("name"),
             "display_name": obj.get("display_name"),
             "description": obj.get("description"),
-            "menu_ids": obj.get("menu_ids")
+            "menu_ids": obj.get("menu_ids"),
+            "metering_unit_limits": [MeteringUnitLimit.from_dict(_item) for _item in obj.get("metering_unit_limits")] if obj.get("metering_unit_limits") is not None else None
         })
         return _obj
 

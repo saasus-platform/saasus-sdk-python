@@ -25,6 +25,7 @@ from saasus_sdk_python.src.auth.models.device_configuration import DeviceConfigu
 from saasus_sdk_python.src.auth.models.identity_provider_configuration import IdentityProviderConfiguration
 from saasus_sdk_python.src.auth.models.mfa_configuration import MfaConfiguration
 from saasus_sdk_python.src.auth.models.password_policy import PasswordPolicy
+from saasus_sdk_python.src.auth.models.pkce_settings import PkceSettings
 from saasus_sdk_python.src.auth.models.recaptcha_props import RecaptchaProps
 from saasus_sdk_python.src.auth.models.refresh_token_validity import RefreshTokenValidity
 from saasus_sdk_python.src.auth.models.self_regist import SelfRegist
@@ -33,6 +34,7 @@ class SignInSettings(BaseModel):
     """
     SignInSettings
     """
+    pkce_settings: PkceSettings = Field(...)
     password_policy: PasswordPolicy = Field(...)
     device_configuration: DeviceConfiguration = Field(...)
     mfa_configuration: MfaConfiguration = Field(...)
@@ -41,7 +43,7 @@ class SignInSettings(BaseModel):
     self_regist: SelfRegist = Field(...)
     identity_provider_configuration: IdentityProviderConfiguration = Field(...)
     refresh_token_validity: RefreshTokenValidity = Field(...)
-    __properties = ["password_policy", "device_configuration", "mfa_configuration", "recaptcha_props", "account_verification", "self_regist", "identity_provider_configuration", "refresh_token_validity"]
+    __properties = ["pkce_settings", "password_policy", "device_configuration", "mfa_configuration", "recaptcha_props", "account_verification", "self_regist", "identity_provider_configuration", "refresh_token_validity"]
     model_config = ConfigDict(populate_by_name=True, validate_assignment=True)
 
     def to_str(self) -> str:
@@ -63,6 +65,9 @@ class SignInSettings(BaseModel):
                           exclude={
                           },
                           exclude_none=True)
+        # override the default output from pydantic by calling `to_dict()` of pkce_settings
+        if self.pkce_settings:
+            _dict['pkce_settings'] = self.pkce_settings.to_dict()
         # override the default output from pydantic by calling `to_dict()` of password_policy
         if self.password_policy:
             _dict['password_policy'] = self.password_policy.to_dict()
@@ -99,6 +104,7 @@ class SignInSettings(BaseModel):
             return SignInSettings.parse_obj(obj)
 
         _obj = SignInSettings.parse_obj({
+            "pkce_settings": PkceSettings.from_dict(obj.get("pkce_settings")) if obj.get("pkce_settings") is not None else None,
             "password_policy": PasswordPolicy.from_dict(obj.get("password_policy")) if obj.get("password_policy") is not None else None,
             "device_configuration": DeviceConfiguration.from_dict(obj.get("device_configuration")) if obj.get("device_configuration") is not None else None,
             "mfa_configuration": MfaConfiguration.from_dict(obj.get("mfa_configuration")) if obj.get("mfa_configuration") is not None else None,
