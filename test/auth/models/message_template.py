@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 
-
+from typing import Optional
 from pydantic import ConfigDict, BaseModel, Field, StrictStr
 
 class MessageTemplate(BaseModel):
@@ -27,7 +27,8 @@ class MessageTemplate(BaseModel):
     """
     subject: StrictStr = Field(..., description="Title")
     message: StrictStr = Field(..., description="Message")
-    __properties = ["subject", "message"]
+    html_message: Optional[StrictStr] = Field(None, description="HTML message Only available for the user invitation email (invite_tenant_user). If set, the email is sent with both the message and the HTML message. The message is also required when the HTML message is set. ")
+    __properties = ["subject", "message", "html_message"]
     model_config = ConfigDict(populate_by_name=True, validate_assignment=True)
 
     def to_str(self) -> str:
@@ -62,7 +63,8 @@ class MessageTemplate(BaseModel):
 
         _obj = MessageTemplate.parse_obj({
             "subject": obj.get("subject"),
-            "message": obj.get("message")
+            "message": obj.get("message"),
+            "html_message": obj.get("html_message")
         })
         return _obj
 

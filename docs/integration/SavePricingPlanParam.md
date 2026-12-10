@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **display_name** | **str** | Pricing plan display name | 
 **description** | **str** | Pricing plan description | 
 **menu_ids** | **List[str]** | Menu ID to be added to the pricing plan | 
+**metering_unit_limits** | [**List[MeteringUnitLimit]**](MeteringUnitLimit.md) | Usage limits independent of billing. On update, omit to preserve, send an empty array to clear, or provide the complete replacement list. | [optional] 
 
 ## Example
 

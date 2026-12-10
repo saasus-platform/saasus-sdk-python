@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **display_name** | **str** | Pricing plan display name | 
 **description** | **str** | Pricing plan description | 
 **used** | **bool** | Pricing plan used settings | 
+**metering_unit_limits** | [**List[MeteringUnitLimit]**](MeteringUnitLimit.md) | Configured usage limits. The list is empty when no limits are configured. | 
 **pricing_menus** | [**List[PricingMenu]**](PricingMenu.md) |  | 
 **id** | **str** | Universally Unique Identifier | 
 

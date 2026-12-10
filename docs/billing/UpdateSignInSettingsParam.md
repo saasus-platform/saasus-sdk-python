@@ -5,6 +5,7 @@ Set both value and unit in refresh_token_validity when updating the refresh toke
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**pkce_settings** | [**PkceSettings**](PkceSettings.md) |  | [optional] 
 **password_policy** | [**PasswordPolicy**](PasswordPolicy.md) |  | [optional] 
 **device_configuration** | [**DeviceConfiguration**](DeviceConfiguration.md) |  | [optional] 
 **mfa_configuration** | [**MfaConfiguration**](MfaConfiguration.md) |  | [optional] 

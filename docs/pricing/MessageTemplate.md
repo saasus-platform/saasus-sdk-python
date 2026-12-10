@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **subject** | **str** | Title | 
 **message** | **str** | Message | 
+**html_message** | **str** | HTML message Only available for the user invitation email (invite_tenant_user). If set, the email is sent with both the message and the HTML message. The message is also required when the HTML message is set.  | [optional] 
 
 ## Example
 
