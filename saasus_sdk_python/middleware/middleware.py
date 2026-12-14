@@ -2,6 +2,7 @@ from __future__ import annotations
 import os
 
 from openapi_client.exceptions import UnauthorizedException, ServiceException
+from saasus_sdk_python._user_agent import SDK_USER_AGENT
 from saasus_sdk_python.src.auth import UserInfoApi, UserInfo
 from saasus_sdk_python.client.client import Client
 from saasus_sdk_python.src.auth import ApiClient
@@ -44,6 +45,7 @@ class Authenticate:
 
     def user_info(self, id_token: str) -> UserInfo:
         api_client = ApiClient()
+        api_client.user_agent = SDK_USER_AGENT
         endpoint = f"/auth/userinfo?token={id_token}"
         headers = self.client.generate_signature("GET", f"{self.client.base_url}{endpoint}")
         headers = self.client.set_referer_header(headers)
