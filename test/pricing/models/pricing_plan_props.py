@@ -20,6 +20,7 @@ import json
 
 from typing import List
 from pydantic import ConfigDict, BaseModel, Field, StrictBool, StrictStr
+from saasus_sdk_python.src.pricing.models.metering_unit_limit import MeteringUnitLimit
 from saasus_sdk_python.src.pricing.models.pricing_menu import PricingMenu
 from typing_extensions import Annotated
 
@@ -32,7 +33,8 @@ class PricingPlanProps(BaseModel):
     display_name: StrictStr = Field(..., description="Pricing plan display name")
     description: StrictStr = Field(..., description="Pricing plan description")
     used: StrictBool = Field(..., description="Pricing plan used settings")
-    __properties = ["pricing_menus", "name", "display_name", "description", "used"]
+    metering_unit_limits: Annotated[List[MeteringUnitLimit], Field()] = Field(..., description="Configured usage limits. The list is empty when no limits are configured.")
+    __properties = ["pricing_menus", "name", "display_name", "description", "used", "metering_unit_limits"]
     model_config = ConfigDict(populate_by_name=True, validate_assignment=True)
 
     def to_str(self) -> str:
@@ -61,6 +63,13 @@ class PricingPlanProps(BaseModel):
                 if _item:
                     _items.append(_item.to_dict())
             _dict['pricing_menus'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in metering_unit_limits (list)
+        _items = []
+        if self.metering_unit_limits:
+            for _item in self.metering_unit_limits:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['metering_unit_limits'] = _items
         return _dict
 
     @classmethod
@@ -77,7 +86,8 @@ class PricingPlanProps(BaseModel):
             "name": obj.get("name"),
             "display_name": obj.get("display_name"),
             "description": obj.get("description"),
-            "used": obj.get("used")
+            "used": obj.get("used"),
+            "metering_unit_limits": [MeteringUnitLimit.from_dict(_item) for _item in obj.get("metering_unit_limits")] if obj.get("metering_unit_limits") is not None else None
         })
         return _obj
 

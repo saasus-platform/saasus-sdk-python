@@ -22,6 +22,7 @@ from saasus_sdk_python.src.pricing.models.metering_unit_count import MeteringUni
 from saasus_sdk_python.src.pricing.models.metering_unit_date_count import MeteringUnitDateCount
 from saasus_sdk_python.src.pricing.models.metering_unit_date_counts import MeteringUnitDateCounts
 from saasus_sdk_python.src.pricing.models.metering_unit_date_period_counts import MeteringUnitDatePeriodCounts
+from saasus_sdk_python.src.pricing.models.metering_unit_limit import MeteringUnitLimit
 from saasus_sdk_python.src.pricing.models.metering_unit_month_count import MeteringUnitMonthCount
 from saasus_sdk_python.src.pricing.models.metering_unit_month_counts import MeteringUnitMonthCounts
 from saasus_sdk_python.src.pricing.models.metering_unit_props import MeteringUnitProps
