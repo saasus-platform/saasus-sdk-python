@@ -1,7 +1,8 @@
 from __future__ import annotations
 import os
 
-from openapi_client.exceptions import UnauthorizedException, ServiceException
+# 利用者がこのモジュール経由で import できるように残している
+from saasus_sdk_python.src.auth.exceptions import UnauthorizedException, ServiceException  # noqa: F401
 from saasus_sdk_python._user_agent import SDK_USER_AGENT
 from saasus_sdk_python.src.auth import UserInfoApi, UserInfo
 from saasus_sdk_python.client.client import Client
@@ -38,8 +39,6 @@ class Authenticate:
             response = self.user_info(id_token)
             return response, None
 
-        except (UnauthorizedException, ServiceException) as e:
-            return None, self._create_error_response(e.body)
         except Exception as e:
             return None, ErrorResponse("N/A", str(e), "UnexpectedError")
 
@@ -55,7 +54,3 @@ class Authenticate:
 
         user_info = UserInfoApi(api_client=api_client).get_user_info(_headers=headers, token=id_token)
         return user_info
-
-    @staticmethod
-    def _create_error_response(body: dict) -> ErrorResponse:
-        return ErrorResponse(body.get("data"), body.get("message"), body.get("type"))

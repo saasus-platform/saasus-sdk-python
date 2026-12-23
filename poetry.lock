@@ -281,20 +281,6 @@ files = [
 ]
 
 [[package]]
-name = "openapi-client"
-version = "1.1.7"
-description = "server"
-optional = false
-python-versions = ">=3.6"
-files = [
-    {file = "openapi-client-1.1.7.tar.gz", hash = "sha256:9fbb3ccff2981d7180b896a4969b13c98f73105b707dab42483a8f2009065f83"},
-]
-
-[package.dependencies]
-python-dateutil = "*"
-urllib3 = ">=1.25.3"
-
-[[package]]
 name = "packaging"
 version = "26.2"
 description = "Core utilities for Python packages"
@@ -826,4 +812,4 @@ standard = ["colorama (>=0.4)", "httptools (>=0.5.0)", "python-dotenv (>=0.13)",
 [metadata]
 lock-version = "2.0"
 python-versions = "^3.8"
-content-hash = "2397acda19e1a7379a7cbd34ae03fa2c00b4636ffe9d63fab89f7ec7fec363a8"
+content-hash = "b50bd9cef96deb673c4e5178e508ba850cf3c3aeee089356e6f07d4a61ca6be1"
