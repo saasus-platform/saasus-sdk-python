@@ -20,6 +20,7 @@ import json
 
 from typing import List
 from pydantic import ConfigDict, BaseModel, Field, StrictBool, StrictStr
+from saasus_sdk_python.src.pricing.models.metering_unit_limit import MeteringUnitLimit
 from saasus_sdk_python.src.pricing.models.pricing_menu import PricingMenu
 from typing_extensions import Annotated
 
@@ -31,9 +32,10 @@ class PricingPlan(BaseModel):
     display_name: StrictStr = Field(..., description="Pricing plan display name")
     description: StrictStr = Field(..., description="Pricing plan description")
     used: StrictBool = Field(..., description="Pricing plan used settings")
+    metering_unit_limits: Annotated[List[MeteringUnitLimit], Field()] = Field(..., description="Configured usage limits. The list is empty when no limits are configured.")
     pricing_menus: Annotated[List[PricingMenu], Field()] = Field(...)
     id: StrictStr = Field(..., description="Universally Unique Identifier")
-    __properties = ["name", "display_name", "description", "used", "pricing_menus", "id"]
+    __properties = ["name", "display_name", "description", "used", "metering_unit_limits", "pricing_menus", "id"]
     model_config = ConfigDict(populate_by_name=True, validate_assignment=True)
 
     def to_str(self) -> str:
@@ -55,6 +57,13 @@ class PricingPlan(BaseModel):
                           exclude={
                           },
                           exclude_none=True)
+        # override the default output from pydantic by calling `to_dict()` of each item in metering_unit_limits (list)
+        _items = []
+        if self.metering_unit_limits:
+            for _item in self.metering_unit_limits:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['metering_unit_limits'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in pricing_menus (list)
         _items = []
         if self.pricing_menus:
@@ -78,6 +87,7 @@ class PricingPlan(BaseModel):
             "display_name": obj.get("display_name"),
             "description": obj.get("description"),
             "used": obj.get("used"),
+            "metering_unit_limits": [MeteringUnitLimit.from_dict(_item) for _item in obj.get("metering_unit_limits")] if obj.get("metering_unit_limits") is not None else None,
             "pricing_menus": [PricingMenu.from_dict(_item) for _item in obj.get("pricing_menus")] if obj.get("pricing_menus") is not None else None,
             "id": obj.get("id")
         })
