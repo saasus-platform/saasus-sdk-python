@@ -68,6 +68,7 @@ from saasus_sdk_python.src.auth.models.mfa_preference import MfaPreference
 from saasus_sdk_python.src.auth.models.new_device_metadata import NewDeviceMetadata
 from saasus_sdk_python.src.auth.models.notification_messages import NotificationMessages
 from saasus_sdk_python.src.auth.models.password_policy import PasswordPolicy
+from saasus_sdk_python.src.auth.models.pkce_settings import PkceSettings
 from saasus_sdk_python.src.auth.models.plan_histories import PlanHistories
 from saasus_sdk_python.src.auth.models.plan_history import PlanHistory
 from saasus_sdk_python.src.auth.models.plan_reservation import PlanReservation
